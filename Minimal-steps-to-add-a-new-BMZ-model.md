@@ -42,3 +42,44 @@ Still in the same file, extend the list:
                    "BioImage.IO_MYMODEL"]
 ```
 
+## 3. Handling input and output for newly-added BMZ Models
+
+BioImage Model Zoo models differ in how they expect input arrays and how they return outputs. BISCUIT already hides most of the boilerplate, but developers adding a new model should verify the following:
+
+### 3.1 Check model input shape
+Some models expect:
++ H × W images
++ H × W × C (multi-channel)
++ a batch dimension
++ ...
+
+
+Inspect the model’s statements in the BioImage.IO RDF (available within the bioimage page of each model) or via:
+
+```python
+from bioimageio.core import load_model
+rdf = load_model("my-model-slug") #<--- replace with BMZ name (slug) of chosen model
+print(rdf.inputs)
+```
+
+Adjust pre-processing in `BMZSegmentationJupyter.run_image_stack_jupyter()` if necessary.
+
+### 3.2 Check model output format
+BioImageIO models may output:
++ binary masks
++ instance labels
++ probability maps
++ multi-channel output 
++ ...
+
+Your job is to convert the output into a 2D integer label image for each input, because BISCUIT expects:
+seg_bin   → binary mask (0/1)
+seg_label → integer instance labels
+
+If the model returns something different (e.g., probability maps), add a simple post-processing step such as:
+
+```python
+labels = (prob > threshold).astype(int)
+```
+
+or watershed/connected components if needed.
