@@ -145,8 +145,13 @@ or watershed/connected components might be all that is needed.
 
 ✔️ **Summary**
 To add a new BMZ model, you  need:
-+[x] 1 line in MODEL_REF
-+[x] 1 line in DEFAULT_MODELS
-+[x] 1 new function ~_prep_my_model()~
-+[x] 1 dispatch entry in `run_image_stack_jupyter()`
-+[x] correct output → _seg_label_ + _seg_bin_ conversion
+
+✅  1 line in MODEL_REF
+
+✅  1 line in DEFAULT_MODELS
+
+✅  1 new function _prep_my_model()
+
+✅  1 dispatch entry in `run_image_stack_jupyter()`
+
+✅  correct output → _seg_label_ + _seg_bin_ conversion
