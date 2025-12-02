@@ -46,7 +46,7 @@ Still in the same file, extend the list:
 
 This will make the new model appear in the notebook UI.
 
-## 3. Handling input newly-added BMZ Models
+## 3. Handling input of newly-added BMZ Models
 
 BioImage Model Zoo models differ in how they expect input arrays and how they return outputs. Developers adding a new model should do the following:
 
@@ -93,7 +93,7 @@ def _prep_my_model(self, img2d):
 Use `_prep_jolly_duck()` as the simplest template — many models will work with identical logic.
 
 
-## 4. Add a dispatch entry in `run_image_stack_jupyter`
+### 3.2. Add a dispatch entry in `run_image_stack_jupyter`
 In the same file, extend the model-selection block:
 
 ```python
@@ -115,7 +115,7 @@ In the same file, extend the model-selection block:
 ```
 
 
-## 5. Convert model output into BISCUIT format
+## 4. Convert model output into BISCUIT format
 
 BioImageIO models may output:
 + binary masks
@@ -143,7 +143,7 @@ labels = (prob > threshold).astype(int)
 or watershed/connected components might be all that is needed.
 
 
-✔️ **Summary**
+## 5. **Summary**
 To add a new BMZ model, you  need:
 
 ✅  1 line in MODEL_REF
