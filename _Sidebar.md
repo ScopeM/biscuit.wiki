@@ -3,9 +3,9 @@
 ## Overview
 - [[Home]]
 
-## Developer docs
+## Contributing and Developer docs
 - [[Minimal steps to add a new BMZ model]]
 
-## Contributing & Support
+## Support
 - [[How to report a bug]]
 - [GitHub Issues](https://github.com/ScopeM/biscuit/issues)
